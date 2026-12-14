@@ -54,7 +54,7 @@ async def example_edit(client: Client, message: Message):
                 if text:
                     men = Link(f"tg://user?id={user_id}", text, client.parse_mode)
                 else:
-                    men = (await client.get_users(user_id)).mention
+                    men = (await client.get_users(int(user_id))).mention
                 await message.edit(men)
             else:
                 await message.edit("Invalid user_id")

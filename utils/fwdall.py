@@ -11,6 +11,12 @@ from utils import modules_help, prefix
 async def forward(client: Client, message: Message):
     sta = None if len(message.text.split(" ")) < 2 else message.text.split(" ")[1]
     if sta is not None:
+        # numeric ids must be ints: kurigram treats digit-strings as
+        # phone numbers, so "-100..." would fail to resolve
+        try:
+            sta = int(sta)
+        except ValueError:
+            pass
         await message.edit("<b>Working...</b>", parse_mode=enums.ParseMode.HTML)
         try:
             target = await client.get_chat(sta)

@@ -62,6 +62,12 @@ async def rdl_chat(client: Client, message: Message):
     if len(message.command) > 1:
         dchat = db.get("custom.rdl", "chat_id", default="me")
         chat_id = message.text.split(maxsplit=1)[1]
+        # numeric ids must be ints: kurigram treats digit-strings as
+        # phone numbers, so "-100..." would fail to resolve
+        try:
+            chat_id = int(chat_id)
+        except ValueError:
+            pass
         try:
             await client.get_chat(chat_id)
         except Exception:
