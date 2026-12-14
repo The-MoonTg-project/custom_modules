@@ -36,6 +36,22 @@ ydm_opts = {
     "outtmpl": "downloads/ytdl/audios/%(title)s.%(ext)s",
 }
 
+BGUTIL_PROVIDER_URL = os.getenv("BGUTIL_PROVIDER_URL", "http://127.0.0.1:4416")
+
+YTDLP_COMMON_OPTS = {
+    "extractor_args": {
+        "youtube": {"player_client": ["mweb", "tv", "web_safari"]},
+        "youtubepot-bgutilhttp": {"base_url": [BGUTIL_PROVIDER_URL]},
+    },
+}
+
+_deno_path = "/usr/local/bin/deno"
+if os.path.exists(_deno_path):
+    YTDLP_COMMON_OPTS["js_runtimes"] = {"deno": {"path": _deno_path}}
+
+ydv_opts.update(YTDLP_COMMON_OPTS)
+ydm_opts.update(YTDLP_COMMON_OPTS)
+
 API_URL = "https://apis.davidcyriltech.my.id/"
 
 
