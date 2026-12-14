@@ -2,6 +2,7 @@ import os
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 from utils.scripts import import_library
@@ -126,7 +127,7 @@ async def figlet_art(client: Client, message: Message):
         try:
             font = CMD_FIG[cmd_style]
         except KeyError:
-            await op.edit("`Invalid selected style.\nAvailable Styles :` [Click here](https://telegra.ph/Available-Figlet-Styles-08-04)", disable_web_page_preview=True)
+            await op.edit("`Invalid selected style.\nAvailable Styles :` [Click here](https://telegra.ph/Available-Figlet-Styles-08-04)", link_preview_options=LinkPreviewOptions(is_disabled=True))
             return
         result = pyfiglet.figlet_format(text, font=font)
     else:

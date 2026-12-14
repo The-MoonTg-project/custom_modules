@@ -6,6 +6,7 @@ import aiohttp
 from pyrogram import Client, filters
 from pyrogram.errors import MessageTooLong
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 
@@ -61,7 +62,7 @@ async def today_history(client, message: Message):
 
         if history_data:
             events_text = format_history(history_data)
-            await message.edit(events_text, disable_web_page_preview=True)
+            await message.edit(events_text, link_preview_options=LinkPreviewOptions(is_disabled=True))
         else:
             await message.edit("Sorry, I couldn't fetch today's history data.")
 

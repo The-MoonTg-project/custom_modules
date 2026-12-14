@@ -34,7 +34,7 @@ async def switch(client: Client, message: Message):
         if message.reply_to_message:
             text = message.reply_to_message.text
         else:
-            history = await client.get_history(message.chat.id, limit=2)
+            history = await client.get_chat_history(message.chat.id, limit=2)
             if history and history[1].from_user.is_self and history[1].text:
                 text = history[1].text
             else:

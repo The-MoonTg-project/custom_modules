@@ -1,5 +1,6 @@
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 
@@ -18,7 +19,7 @@ async def hide_link(client: Client, message: Message):
 
     await message.edit(
         f"[ㅤㅤㅤㅤㅤㅤㅤ]({input_text})", 
-        disable_web_page_preview=True
+        link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
 
 modules_help["hl"] = {

@@ -2,6 +2,7 @@ import urllib.parse
 from pyrogram import Client, filters
 from pyrogram.types import Message
 from pyrogram.enums import ParseMode
+from pyrogram.types import LinkPreviewOptions
 from utils import modules_help, prefix
 
 
@@ -26,7 +27,7 @@ async def lmgtf_cmd(client: Client, message: Message):
     text = f"[Here is your answer]({long_url})"
 
     await message.edit(
-        text, disable_web_page_preview=True, parse_mode=ParseMode.MARKDOWN
+        text, link_preview_options=LinkPreviewOptions(is_disabled=True), parse_mode=ParseMode.MARKDOWN
     )
 
 

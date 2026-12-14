@@ -2,7 +2,8 @@ from asyncio import sleep
 
 from pyrogram import Client, enums, filters
 from pyrogram.raw import functions
-from pyrogram.types import InputReplyToMessage, Message
+from pyrogram.raw.types import InputReplyToMessage
+from pyrogram.types import Message
 from utils.scripts import format_exc
 
 from utils import modules_help, prefix
@@ -55,7 +56,7 @@ async def fakeactions_handler(client: Client, message: Message):
                     functions.messages.SendScreenshotNotification(
                         peer=await client.resolve_peer(message.chat.id),
                         reply_to=InputReplyToMessage(
-                            reply_to_message_id=message.reply_to_message.id
+                            reply_to_msg_id=message.reply_to_message.id
                         ),
                         random_id=client.rnd_id(),
                     )

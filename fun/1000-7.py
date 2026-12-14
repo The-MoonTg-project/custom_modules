@@ -24,7 +24,7 @@ async def ghoul_counter(_, message: Message):
     else:
         counter = 1000
 
-    msg = await message.reply(prettify(counter), quote=False)
+    msg = await _.send_message(message.chat.id, prettify(counter))
 
     await sleep(1)
 

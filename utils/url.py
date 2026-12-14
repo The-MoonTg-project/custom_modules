@@ -27,6 +27,7 @@ import aiohttp
 import urllib3
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.config import apiflash_key
 from utils.scripts import (
     format_exc,
@@ -56,7 +57,7 @@ async def short(_, message: Message):
     r = http.request("GET", "https://clck.ru/--?url=" + link)
     await message.edit(
         r.data.decode().replace("https://", "<b>Shortened Url:</b>"),
-        disable_web_page_preview=True,
+        link_preview_options=LinkPreviewOptions(is_disabled=True),
     )
 
 
@@ -162,7 +163,7 @@ async def urldl(client: Client, message: Message):
             m += f"{downloaded} of {humanbytes(total_length)}\n"
             m += f"<b>ETA:</b> {eta}"
             if round(diff % 10.00) == 0 and m != u_m:
-                await message.edit_text(disable_web_page_preview=True, text=m)
+                await message.edit_text(link_preview_options=LinkPreviewOptions(is_disabled=True), text=m)
                 u_m = m
                 await asyncio.sleep(5)
         except Exception as e:
@@ -237,7 +238,7 @@ async def upload_cmd(_, message: Message):
         url = response_text.replace("https://", "")
         await message.edit(
             f"<b>Your URL: {url}\nYour file will remain live for {file_age} days</b>",
-            disable_web_page_preview=True,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
         )
     else:
         await message.edit(

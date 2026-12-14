@@ -3,6 +3,7 @@ from sys import version_info
 
 from pyrogram import Client, filters
 from pyrogram import __version__ as __pyro_version__
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 
@@ -52,7 +53,7 @@ async def alive(client, message):
     await client.send_message(
         message.chat.id,
         reply_msg,
-        disable_web_page_preview=True,
+        link_preview_options=LinkPreviewOptions(is_disabled=True),
     )
 
 

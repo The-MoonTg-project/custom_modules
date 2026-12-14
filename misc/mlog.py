@@ -128,7 +128,7 @@ async def process_media(client: Client, user):
             )
             await handle_self_destruct_media(client, media_message, chat_id, topic_id)
         except TopicClosed:
-            await client.reopen_forum_topic(chat_id=chat_id, topic_id=topic_id)
+            await client.reopen_forum_topic(chat_id=chat_id, message_thread_id=topic_id)
             await media_message.copy(chat_id=chat_id, message_thread_id=topic_id)
 
     media_processing_tasks.pop(user_id, None)

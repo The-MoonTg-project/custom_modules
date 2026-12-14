@@ -16,6 +16,7 @@
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.scripts import import_library
 
 from utils import modules_help, prefix
@@ -45,12 +46,11 @@ async def ebook_search(_, message: Message):
         f"<b>Search Query:</b>\n<code>{text}</code>\n\n"
         f"<b>Results:</b>\n" + "\n\n".join(links)
     )
-    await m.edit(response, disable_web_page_preview=True)
+    await m.edit(response, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 
 modules_help["ebook"] = {
     "ebook": "Search for ebooks on libgen.rs"
-    f"\n<b>Example:</b> <code>{prefix}ebook Pride and Prejudice</
-    code>",
+    f"\n<b>Example:</b> <code>{prefix}ebook Pride and Prejudice</code>",
 }

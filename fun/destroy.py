@@ -1,7 +1,7 @@
 import os
 
 from pyrogram import Client, enums, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 from utils.scripts import import_library
 
 from utils import modules_help, prefix
@@ -67,7 +67,11 @@ async def destroy_sticker(client: Client, message: Message):
         exporter.process(animation, output_path)
 
         # Send result
-        await message.reply_document(output_path, reply_to_message_id=reply.id)
+        await client.send_document(
+            message.chat.id,
+            output_path,
+            reply_parameters=ReplyParameters(message_id=reply.id),
+        )
         await edit_msg.delete()
 
     except Exception as e:

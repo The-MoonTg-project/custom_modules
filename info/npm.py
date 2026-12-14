@@ -1,6 +1,7 @@
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 
@@ -58,7 +59,7 @@ async def npm_command(client: Client, message: Message):
 
     for package in packages:
         package_info = format_package_info(package)
-        await message.reply_text(package_info, disable_web_page_preview=True)
+        await message.reply_text(package_info, link_preview_options=LinkPreviewOptions(is_disabled=True))
     m.delete()
 
 

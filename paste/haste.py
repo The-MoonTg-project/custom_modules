@@ -1,6 +1,6 @@
 import aiohttp
 from pyrogram import Client, enums, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 from utils.scripts import with_reply
 
 from utils import modules_help, prefix
@@ -39,9 +39,10 @@ async def haste(client: Client, message: Message):
         await message.reply("Error: Response is not in JSON format.")
         return
 
-    await message.reply(
+    await client.send_message(
+        message.chat.id,
         "{}/{}.py".format(BASE, result["key"]),
-        reply_to_message_id=reply.message_id,
+        reply_parameters=ReplyParameters(message_id=reply.message_id),
     )
 
 

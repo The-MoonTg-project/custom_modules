@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlparse
 
 import aiohttp
 from pyrogram import Client, enums, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 from utils.scripts import format_exc, format_module_help, import_library, progress
 
 from utils import modules_help, prefix
@@ -98,14 +98,15 @@ async def spotdl(_, message: Message):
                         thumb = await get_thumb(filename)
                     except CalledProcessError:
                         thumb = None
-                    await message.reply_audio(
+                    await _.send_audio(
+                        message.chat.id,
                         audio=f"spotdl/{filename}",
                         caption=f"<b>{os.path.splitext(filename)[0]}</b>",
                         thumb=thumb,
                         progress=progress,
                         progress_args=(m, ct, f"Uploading {filename}..."),
-                        reply_to_message_id=(
-                            message.reply_to_message.id
+                        reply_parameters=(
+                            ReplyParameters(message_id=message.reply_to_message.id)
                             if message.reply_to_message
                             else None
                         ),

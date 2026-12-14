@@ -2,6 +2,7 @@ import random
 
 import aiohttp
 from pyrogram import Client, filters
+from pyrogram.types import LinkPreviewOptions
 from utils.scripts import import_library
 
 from utils import modules_help, prefix
@@ -83,7 +84,7 @@ async def trend_command(client, message):
     for tag in trends["top_hashtags"]:
         response += f"- <a href='{tag['url']}'>{tag['title']}</a>\n"
 
-    await message.reply(response, disable_web_page_preview=True)
+    await message.reply(response, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 modules_help["xtrend"] = {

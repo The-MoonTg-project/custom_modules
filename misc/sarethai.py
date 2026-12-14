@@ -20,6 +20,7 @@ import os
 import aiohttp
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.scripts import generate_screenshot, no_prefix, with_reply
 
 from utils import modules_help, prefix
@@ -193,7 +194,7 @@ async def google_search(client: Client, message: Message):
                 search_message = await message.edit(
                     f"**Google Search Results for:** `{query}`\n\n{formatted_results}",
                     parse_mode=enums.ParseMode.MARKDOWN,
-                    disable_web_page_preview=True,
+                    link_preview_options=LinkPreviewOptions(is_disabled=True),
                 )
                 search_key = f"{message.chat.id}_google"
                 global search_results
@@ -228,7 +229,7 @@ async def youtube_search(client: Client, message: Message):
                 search_message = await message.edit(
                     f"**YouTube Search Results for:** `{query}`\n\n{formatted_results}",
                     parse_mode=enums.ParseMode.MARKDOWN,
-                    disable_web_page_preview=True,
+                    link_preview_options=LinkPreviewOptions(is_disabled=True),
                 )
                 search_key = f"{message.chat.id}_youtube"
                 global search_results
@@ -268,7 +269,7 @@ async def movie_search(client, message: Message):
                     search_message = await message.reply(
                         f"**Movie Search Results for:** `{query}`\n\n{part}",
                         parse_mode=enums.ParseMode.MARKDOWN,
-                        disable_web_page_preview=True,
+                        link_preview_options=LinkPreviewOptions(is_disabled=True),
                     )
                 search_key = f"{message.chat.id}_movie"
                 global search_results

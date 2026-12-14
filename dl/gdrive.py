@@ -9,6 +9,7 @@ import json
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 from utils.scripts import format_exc, progress
@@ -261,7 +262,7 @@ async def gauth_cmd(_, message: Message):
         "4. Use: <code>.gtoken [paste JSON]</code>\n"
         "</blockquote>"
         f"\n<a href='{auth_url}'>Authenticate</a>",
-        disable_web_page_preview=True
+        link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
 
 
@@ -392,7 +393,7 @@ async def gup_cmd(client: Client, message: Message):
                 f"0.0 MiB of {_fmt_mib(total_bytes)}\n"
                 f"ETA: --"
             )
-            message = await message.edit(seed, disable_web_page_preview=True)
+            message = await message.edit(seed, link_preview_options=LinkPreviewOptions(is_disabled=True))
         except Exception:
             pass
 
@@ -416,7 +417,7 @@ async def gup_cmd(client: Client, message: Message):
                     f"0.0 MiB of {_fmt_mib(size)}\n"
                     f"ETA: --"
                 )
-                message = await message.edit(seed_up, disable_web_page_preview=True)
+                message = await message.edit(seed_up, link_preview_options=LinkPreviewOptions(is_disabled=True))
             except Exception:
                 pass
 
@@ -433,7 +434,7 @@ async def gup_cmd(client: Client, message: Message):
             f"<b>Size:</b> {round(size/1024/1024,2)} MB\n"
             f"<b><a href='{view}'>View</a></b> | <b><a href='{direct}'>Download</a></b>"
             "</blockquote>",
-            disable_web_page_preview=True
+            link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
 
     except Exception as e:

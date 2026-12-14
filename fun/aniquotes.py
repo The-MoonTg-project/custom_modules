@@ -1,7 +1,7 @@
 from random import choice, randint
 
 from pyrogram import Client, enums, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 from utils.scripts import format_exc
 
 from utils import modules_help, prefix
@@ -24,11 +24,14 @@ async def aniquotes_handler(client: Client, message: Message):
     try:
         await message.delete()
         result = await client.get_inline_bot_results("@quotafbot", query)
-        return await message.reply_inline_bot_result(
+        return await client.send_inline_bot_result(
+            message.chat.id,
             query_id=result.query_id,
             result_id=result.results[randint(1, 2)].id,
-            reply_to_message_id=(
-                message.reply_to_message.id if message.reply_to_message else None
+            reply_parameters=(
+                ReplyParameters(message_id=message.reply_to_message.id)
+                if message.reply_to_message
+                else None
             ),
         )
     except Exception as e:

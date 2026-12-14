@@ -22,7 +22,7 @@ import struct
 import zlib
 
 from pyrogram import Client, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 
 from utils import modules_help, prefix
 
@@ -147,8 +147,10 @@ async def dexrepair_handler(_, message: Message):
         repair_dex_file(dex_file, f"{dex_file}.repaired.dex")
         if os.path.exists(f"{dex_file}.repaired.dex"):
             await message.edit("Dex file repaired successfully.\nUploading...")
-            await message.reply_document(
-                document=f"{dex_file}.repaired.dex", reply_to_message_id=reply.id
+            await _.send_document(
+                message.chat.id,
+                document=f"{dex_file}.repaired.dex",
+                reply_parameters=ReplyParameters(message_id=reply.id),
             )
             await message.delete()
         else:

@@ -4,6 +4,7 @@ import asyncio
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils import modules_help, prefix
 
 @Client.on_message(filters.command(["app"], prefix) & filters.me)
@@ -107,7 +108,7 @@ async def send_app(client: Client, message: Message):
             app_details += f"`Rating :` {rating}\n"
             app_details += f"`Details :` [View in Play Store]({target_link})"
             
-            await mg.edit(app_details, disable_web_page_preview=False)
+            await mg.edit(app_details, link_preview_options=LinkPreviewOptions(is_disabled=False))
             
     except Exception as e:
         await mg.edit(f"`Error occurred while searching:` {e}")

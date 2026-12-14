@@ -18,6 +18,7 @@ import asyncio
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.db import db
 from utils.scripts import format_exc
 
@@ -88,7 +89,7 @@ async def fban_cmd(client: Client, message: Message):
             f"#MoonUB"
         )
 
-        await msg.edit(result_message, disable_web_page_preview=True)
+        await msg.edit(result_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
     except Exception as e:
         await msg.edit(f"⚠️ Error: {format_exc(e)}")
@@ -158,7 +159,7 @@ async def unfban_cmd(client: Client, message: Message):
             f"#MoonUB"
         )
 
-        await msg.edit(result_message, disable_web_page_preview=True)
+        await msg.edit(result_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
     except Exception as e:
         await msg.edit(f"⚠️ Error: {format_exc(e)}")

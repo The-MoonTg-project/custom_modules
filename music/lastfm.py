@@ -7,6 +7,7 @@
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Document, Message
+from pyrogram.types import LinkPreviewOptions
 from utils.db import db
 from utils.scripts import format_exc, import_library
 
@@ -44,7 +45,7 @@ async def lfauth(client: Client, message: Message):
     await message.edit(
         f"<b>ℹ️Go to {url} and grant access.\n"
         f"After this, run <code>{prefix}lfconfirm</code> command</b>",
-        disable_web_page_preview=True,
+        link_preview_options=LinkPreviewOptions(is_disabled=True),
     )
     db.set("custom.lastfm", "request_url", url)
     db.set("custom.lastfm", "request_token", token)
@@ -182,7 +183,7 @@ async def example_edit(client: Client, message: Message):
     except:
         pass
     res += "\n<b>ℹ️Song not found.</b>"
-    await message.edit(res, disable_web_page_preview=True)
+    await message.edit(res, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 modules_help["lastfm"] = {

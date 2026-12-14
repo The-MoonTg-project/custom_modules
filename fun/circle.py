@@ -4,7 +4,7 @@ from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from pyrogram import Client, enums, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 
 # noinspection PyUnresolvedReferences
 from utils.scripts import format_exc, import_library
@@ -110,8 +110,10 @@ async def circle(_, message: Message):
             await message.reply_to_message.download(f"downloads/{filename}")
             await asyncio.get_event_loop().run_in_executor(None, process_img, filename)
             await message.delete()
-            return await message.reply_sticker(
-                sticker=im, reply_to_message_id=message.reply_to_message.id
+            return await _.send_sticker(
+                message.chat.id,
+                sticker=im,
+                reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
             )
         else:
             await message.edit(
@@ -126,10 +128,11 @@ async def circle(_, message: Message):
             )
 
             await message.delete()
-            await message.reply_video_note(
+            await _.send_video_note(
+                message.chat.id,
                 video_note="downloads/result.mp4",
                 duration=int(video.duration),
-                reply_to_message_id=message.reply_to_message.id,
+                reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
             )
             if isinstance(video, VideoFileClip):
                 video.close()

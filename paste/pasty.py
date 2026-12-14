@@ -3,6 +3,7 @@ import json
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 
@@ -97,7 +98,7 @@ async def handle_paste(message, service):
             f"<b>Pasted to {result['bin']}:\n"
             f"• <a href='{result['url']}'>Link</a>\n"
             f"• <a href='{result['raw']}'>Raw</a></b>",
-            disable_web_page_preview=True,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
         )
 
 

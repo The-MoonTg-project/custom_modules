@@ -198,7 +198,6 @@ async def timer_blankx(_, message: Message):
     await asyncio.sleep(1)
     await message.edit_text(
         "<b>Tesla Wireless Charging (beta) Completed...\nDevice Detected: Apple iPad 13 (Space Grey Varient)\nBattery Percentage:</b> [100%](https://telegra.ph/file/a45aa7450c8eefed599d9.mp4) ",
-        link_preview=True,
         parse_mode=enums.ParseMode.HTML,
     )
 

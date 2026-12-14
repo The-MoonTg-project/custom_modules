@@ -175,7 +175,7 @@ async def ytvm(client: Client, message: Message):
                 message.chat.id,
                 video=file_path,
                 thumb=img,
-                cover=cover,
+                video_cover=cover,
                 caption=f"<code>{title}</code>",
                 progress=progress,
                 progress_args=(ms, c, "<code>Uploading Video...</code>"),

@@ -39,7 +39,7 @@ async def search_cmd(client: Client, message: Message):
     now[message.chat.id] = True
 
     try:
-        await message.reply_text(quote=False, text=cmd, reply_to_message_id=None)
+        await client.send_message(message.chat.id, cmd)
         while not finished and now[message.chat.id]:
             async for msg in client.get_chat_history(message.chat.id, limit=2):
                 if msg.from_user.id == message.from_user.id:
@@ -49,9 +49,7 @@ async def search_cmd(client: Client, message: Message):
                     local = True
             if not local:
                 await sleep(timeout)
-                await message.reply_text(
-                    quote=False, text=cmd, reply_to_message_id=None
-                )
+                await client.send_message(message.chat.id, cmd)
             else:
                 break
         if now[message.chat.id]:

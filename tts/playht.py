@@ -1,5 +1,5 @@
 import os
-from asyncio import sleep
+from asyncio import create_task, sleep
 
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
@@ -98,7 +98,7 @@ async def voice_command(client: Client, message: Message):
     text = " ".join(message.command[1:]).strip()
     await message.delete()
 
-    recording_task = client.loop.create_task(
+    recording_task = create_task(
         fake_recording_action(client, message.chat.id, text)
     )
     try:

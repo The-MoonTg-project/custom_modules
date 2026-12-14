@@ -4,6 +4,7 @@ import os
 import aiohttp
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.scripts import generate_screenshot
 
 from utils import modules_help, prefix
@@ -70,16 +71,16 @@ async def send_long_message(message, text):
     max_length = 4096
     if len(text) <= max_length:
         await message.edit(
-            text, parse_mode=enums.ParseMode.MARKDOWN, disable_web_page_preview=True
+            text, parse_mode=enums.ParseMode.MARKDOWN, link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
     else:
         parts = [text[i : i + max_length] for i in range(0, len(text), max_length)]
         await message.edit(
-            parts[0], parse_mode=enums.ParseMode.MARKDOWN, disable_web_page_preview=True
+            parts[0], parse_mode=enums.ParseMode.MARKDOWN, link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
         for part in parts[1:]:
             await message.reply(
-                part, parse_mode=enums.ParseMode.MARKDOWN, disable_web_page_preview=True
+                part, parse_mode=enums.ParseMode.MARKDOWN, link_preview_options=LinkPreviewOptions(is_disabled=True)
             )
 
 

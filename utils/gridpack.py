@@ -6,6 +6,7 @@ import asyncio
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 
 from utils import modules_help, prefix
 from utils.scripts import import_library
@@ -120,7 +121,7 @@ async def make_grid(client: Client, message: Message):
     link = f"https://t.me/addstickers/{name}"
     await op.edit(
         f"__Successfully Created Gridpack\nYou can find it Here :-__ [{pack}]({link})\n\n**By @moonuserbot**",
-        disable_web_page_preview=True,
+        link_preview_options=LinkPreviewOptions(is_disabled=True),
     )
     if os.path.exists(ok):
         os.remove(ok)

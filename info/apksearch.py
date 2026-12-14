@@ -17,6 +17,7 @@
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.scripts import import_library
 
 from utils import modules_help, prefix
@@ -115,7 +116,7 @@ async def apkmirror(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_apkmirror(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("apkpure", prefix) & filters.me)
@@ -124,7 +125,7 @@ async def apkpure(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_apkpure(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("apkcombo", prefix) & filters.me)
@@ -133,7 +134,7 @@ async def apkcombo(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_apkcombo(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("apkfab", prefix) & filters.me)
@@ -142,7 +143,7 @@ async def apkfab(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_apkfab(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("appteka", prefix) & filters.me)
@@ -151,7 +152,7 @@ async def appteka(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_appteka(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("apkad", prefix) & filters.me)
@@ -160,7 +161,7 @@ async def appteka(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_apkad(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("aptoide", prefix) & filters.me)
@@ -169,7 +170,7 @@ async def appteka(_, message: Message):
         return await message.edit("<code>No query provided</code>")
     query = message.text.split(maxsplit=1)[1]
     result = search_aptoide(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 @Client.on_message(filters.command("apksearch", prefix) & filters.me)
@@ -179,7 +180,7 @@ async def apks(_, message: Message):
     query = message.text.split(maxsplit=1)[1]
     await message.edit("<code>Searching...</code>")
     result = apksearch(query)
-    await message.edit_text(result, disable_web_page_preview=True)
+    await message.edit_text(result, link_preview_options=LinkPreviewOptions(is_disabled=True))
 
 
 modules_help["apksearch"] = {

@@ -13,6 +13,7 @@ co = cohere.Client(cohere_key)
 from pyrogram import Client, enums, filters
 from pyrogram.errors import MessageTooLong
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.db import db
 from utils.rentry import paste as rentry_paste
 from utils.scripts import format_exc
@@ -89,7 +90,7 @@ async def cohere(c: Client, message: Message):
             await message.edit_text(
                 f"**Question:**`{prompt}`\n**Answer:** {output}\n\n**References:**\n{references}",
                 parse_mode=enums.ParseMode.MARKDOWN,
-                disable_web_page_preview=True,
+                link_preview_options=LinkPreviewOptions(is_disabled=True),
             )
 
         except IndexError:
@@ -97,7 +98,7 @@ async def cohere(c: Client, message: Message):
             await message.edit_text(
                 f"**Question:**`{prompt}`\n**Answer:** {output}\n",
                 parse_mode=enums.ParseMode.MARKDOWN,
-                disable_web_page_preview=True,
+                link_preview_options=LinkPreviewOptions(is_disabled=True),
             )
         except MessageTooLong:
             await message.edit_text(
@@ -116,11 +117,11 @@ async def cohere(c: Client, message: Message):
             await c.send_message(
                 "me",
                 f"Here's your edit code for Url: {rentry_url}\nEdit code:  <code>{edit_code}</code>",
-                disable_web_page_preview=True,
+                link_preview_options=LinkPreviewOptions(is_disabled=True),
             )
             await message.edit_text(
                 f"<b>Output:</b> {rentry_url}\n<b>Note:</b> <code>Edit Code has been sent to your saved messages</code>",
-                disable_web_page_preview=True,
+                link_preview_options=LinkPreviewOptions(is_disabled=True),
             )
 
     except Exception as e:

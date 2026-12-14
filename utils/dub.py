@@ -17,6 +17,7 @@
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions
 from utils.db import db
 from utils.scripts import format_exc, import_library
 
@@ -49,7 +50,7 @@ async def dub_short(_, message: Message):
         short_url = (await dub_client.links.upsert_async(request=request)).short_link
         await message.edit(
             f"<b>Shortened Url:</b> <code>{short_url}</code>",
-            disable_web_page_preview=True,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
         )
     except Exception as e:
         await message.edit(f"<b>Error:</b> <code>{format_exc(e)}</code>")
