@@ -1,7 +1,7 @@
 import os
 import urllib.parse
-from requests import get
 
+import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
 from pyrogram.enums import ParseMode
@@ -33,12 +33,14 @@ async def ask_cmd(client: Client, message: Message):
     server = f"https://api.wolframalpha.com/v1/spoken?appid={wolfram_id}&i={ques}"
     
     try:
-        res = get(server)
-        if "Wolfram Alpha did not understand" in res.text:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(server) as res:
+                text = await res.text()
+        if "Wolfram Alpha did not understand" in text:
             await message.edit("Oh! No, the AI system was not able to answer your question..")
             return
-        
-        await message.edit(f"**{input_text}**\n\n{res.text}", parse_mode=ParseMode.MARKDOWN)
+
+        await message.edit(f"**{input_text}**\n\n{text}", parse_mode=ParseMode.MARKDOWN)
     except Exception as e:
         await message.edit(f"**Error:** `{e}`")
 
