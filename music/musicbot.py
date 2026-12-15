@@ -40,6 +40,25 @@ def _parse_cookies(content: str):
     return len(names), bool(set(names) & AUTH_COOKIE_NAMES)
 
 
+def _ensure_cookies_file():
+    env_path = os.environ.get("YTDLP_COOKIES")
+    path = Path(env_path) if env_path else COOKIES_PATH
+    try:
+        if path.exists() and _parse_cookies(
+            path.read_text(encoding="utf-8", errors="ignore")
+        )[1]:
+            return
+    except OSError:
+        pass
+    content = db.get("custom.musicbot", "yt_cookies", "")
+    if content and _parse_cookies(content)[1]:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = path.with_name(path.name + ".tmp")
+        tmp_path.write_text(content, encoding="utf-8")
+        os.chmod(tmp_path, 0o600)
+        os.replace(tmp_path, path)
+
+
 @Client.on_message(filters.command("musicbot", prefix) & filters.me)
 async def musicbot(client: Client, message: Message):
     user = await client.get_me()
@@ -104,8 +123,12 @@ async def musicbot(client: Client, message: Message):
 
         if len(message.command) > 1 and message.command[1] in ["on", "start"]:
             music_bot_pid = db.get("custom.musicbot", "music_bot_pid", None)
+            if music_bot_pid is not None and not psutil.pid_exists(music_bot_pid):
+                db.remove("custom.musicbot", "music_bot_pid")
+                music_bot_pid = None
             if music_bot_pid is None:
                 await message.edit("Starting music bot...")
+                _ensure_cookies_file()
                 subprocess.run(
                     [
                         sys.executable,
@@ -152,6 +175,7 @@ async def musicbot(client: Client, message: Message):
                 music_bot_process.terminate()
             except psutil.NoSuchProcess:
                 pass
+            _ensure_cookies_file()
             music_bot_process = subprocess.Popen(
                 [sys.executable, "-m", "YMusic"], cwd="musicbot"
             )
@@ -224,6 +248,7 @@ async def setytcookies(client: Client, message: Message):
     tmp_path.write_text(content, encoding="utf-8")
     os.chmod(tmp_path, 0o600)
     os.replace(tmp_path, COOKIES_PATH)
+    db.set("custom.musicbot", "yt_cookies", content)
     await message.edit(
         f"<b>YouTube cookies updated</b> ({count} cookies, login cookies present).\n"
         "The file message was deleted. Test with <code>play</code> in a group."
