@@ -15,16 +15,6 @@ from utils import config, modules_help, prefix
 
 ALLOWED_HANDLERS = [".", ",", "!", ";", "@", "#"]
 
-AUTH_COOKIE_NAMES = {
-    "SAPISID",
-    "SSID",
-    "HSID",
-    "APISID",
-    "SID",
-    "LSID",
-    "__Secure-1PSID",
-    "__Secure-3PSID",
-}
 COOKIES_PATH = Path.cwd() / "www.youtube.com_cookies.txt"
 
 
@@ -37,7 +27,7 @@ def _parse_cookies(content: str):
         if len(parts) < 7:
             continue
         names.append(parts[5])
-    return len(names), bool(set(names) & AUTH_COOKIE_NAMES)
+    return len(names), "SAPISID" in names
 
 
 def _ensure_cookies_file():
