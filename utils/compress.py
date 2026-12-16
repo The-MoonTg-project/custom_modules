@@ -8,6 +8,7 @@ from subprocess import PIPE, Popen
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import (
     edit_or_reply,
     format_exc,
@@ -154,7 +155,7 @@ async def compress(client: Client, message: Message):
                 progress=pg,
                 progress_args=(ms_, c_time, "<code>Uploading...</code>"),
                 caption=f"<b>Original Size:</b> <code>{humanbytes(file_size)}MB</code>\n<b>Compressed Size:</b> <code>{humanbytes(out_file_size)}</code>\n<b>Compression Ratio:</b> <code>{differ:.2f}%</code>\n <b>Time Taken To Compress:</b> <code>{difff}</code>",
-                reply_to_message_id=message.id,
+                reply_parameters=ReplyParameters(message_id=message.id),
             )
         except BaseException as e:
             await edit_or_reply(

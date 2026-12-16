@@ -8,6 +8,7 @@ import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Document, Message
 from pyrogram.types import LinkPreviewOptions
+from pyrogram.types import ReplyParameters
 from utils.db import db
 from utils.scripts import format_exc, import_library
 
@@ -136,11 +137,11 @@ async def example_edit(client: Client, message: Message):
                     message.chat.id,
                     Document._parse(client, r["document"], "audio")["file_id"],
                     res,
-                    reply_to_message_id=(
+                    reply_parameters=ReplyParameters(message_id=(
                         message.reply_to_message.id
                         if message.reply_to_message is not None
                         else None
-                    ),
+                    )),
                 )
                 await message.delete()
                 return
@@ -155,11 +156,11 @@ async def example_edit(client: Client, message: Message):
                     message.chat.id,
                     Document._parse(client, r["document"], "audio")["file_id"],
                     res,
-                    reply_to_message_id=(
+                    reply_parameters=ReplyParameters(message_id=(
                         message.reply_to_message.id
                         if message.reply_to_message is not None
                         else None
-                    ),
+                    )),
                 )
                 await message.delete()
                 return
@@ -172,11 +173,11 @@ async def example_edit(client: Client, message: Message):
                     message.chat.id,
                     Document._parse(client, r["document"], "audio")["file_id"],
                     res,
-                    reply_to_message_id=(
+                    reply_parameters=ReplyParameters(message_id=(
                         message.reply_to_message.id
                         if message.reply_to_message is not None
                         else None
-                    ),
+                    )),
                 )
                 await message.delete()
                 return

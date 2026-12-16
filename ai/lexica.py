@@ -23,6 +23,7 @@ import time
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import format_exc, format_module_help, import_library, progress
 
 from utils import modules_help, prefix
@@ -110,7 +111,7 @@ async def upscale(client: Client, message: Message):
             message.chat.id,
             upscaled_image,
             caption="Upscaled!",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
         os.remove(upscaled_image)
         os.remove(photo_data)
@@ -167,7 +168,7 @@ async def lgen(client: Client, message: Message):
             message.chat.id,
             "generated_image.png",
             caption=f"<b>Prompt: </b><code>{prompt}</code>\n<b>Model: </b><code>{model_name}</code>",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
         os.remove("generated_image.png")
     except Exception as e:

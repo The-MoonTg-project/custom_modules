@@ -3,6 +3,7 @@ import shutil
 import tarfile
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils import modules_help, prefix
 from utils.scripts import import_library, format_exc
 
@@ -258,7 +259,7 @@ async def unzip_archive(client: Client, message: Message):
                     message.chat.id,
                     extracted_path,
                     caption=f"**Unzipped by @moonuserbot**\n`{os.path.basename(f)}`",
-                    reply_to_message_id=message.reply_to_message.id
+                    reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
                 )
                 
         await hmm.delete()

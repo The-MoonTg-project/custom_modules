@@ -5,6 +5,7 @@ from pathlib import Path
 from gemini_webapi import GeminiClient, GeneratedImage, WebImage
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.db import db
 
 from utils import modules_help, prefix
@@ -136,20 +137,20 @@ async def gemini_query(app: Client, message: Message):
                         await app.send_photo(
                             chat_id=message.chat.id,
                             photo=file_path,
-                            reply_to_message_id=message.id,
+                            reply_parameters=ReplyParameters(message_id=message.id),
                         )
                         os.remove(file_path)  # Cleanup image file
                     elif isinstance(image, WebImage):
                         await app.send_photo(
                             chat_id=message.chat.id,
                             photo=image.url,
-                            reply_to_message_id=message.id,
+                            reply_parameters=ReplyParameters(message_id=message.id),
                         )
                 except Exception as e:
                     await app.send_message(
                         chat_id=message.chat.id,
                         text=f"⚠️ Failed to send image {i}: {e}",
-                        reply_to_message_id=message.id,
+                        reply_parameters=ReplyParameters(message_id=message.id),
                     )
 
     except Exception as e:

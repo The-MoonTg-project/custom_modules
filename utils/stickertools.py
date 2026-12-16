@@ -3,6 +3,7 @@ from PIL import Image
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils import modules_help, prefix
 
 async def convert_to_image(message: Message, client: Client):
@@ -30,7 +31,7 @@ async def stcr_to_img(client: Client, message: Message):
     await client.send_photo(
         message.chat.id, 
         img, 
-        reply_to_message_id=message.reply_to_message.id
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
     )
     await mg.delete()
     if os.path.exists(img):
@@ -49,7 +50,7 @@ async def stcr_to_png(client: Client, message: Message):
     await client.send_document(
         message.chat.id, 
         img, 
-        reply_to_message_id=message.reply_to_message.id
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
     )
     await mg.delete()
     if os.path.exists(img):
@@ -69,7 +70,7 @@ async def file_to_img(client: Client, message: Message):
     await client.send_photo(
         message.chat.id, 
         img, 
-        reply_to_message_id=message.reply_to_message.id
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
     )
     await mg.delete()
     if os.path.exists(img):
@@ -96,7 +97,7 @@ async def img_to_stcr(client: Client, message: Message):
         await client.send_document(
             message.chat.id, 
             webp_file, 
-            reply_to_message_id=message.reply_to_message.id
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
         )
     except Exception as e:
         await mg.edit(f"`Error:` {e}")
@@ -121,7 +122,7 @@ async def img_to_file(client: Client, message: Message):
     await client.send_document(
         message.chat.id, 
         img, 
-        reply_to_message_id=message.reply_to_message.id
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
     )
     await mg.delete()
     if os.path.exists(img):

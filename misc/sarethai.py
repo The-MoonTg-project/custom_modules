@@ -21,6 +21,7 @@ import aiohttp
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
 from pyrogram.types import LinkPreviewOptions
+from pyrogram.types import ReplyParameters
 from utils.scripts import generate_screenshot, no_prefix, with_reply
 
 from utils import modules_help, prefix
@@ -124,7 +125,7 @@ async def send_screenshot(client, message, url):
             message.chat.id,
             screenshot_data,
             caption=f"Screenshot of <code>{url}</code>",
-            reply_to_message_id=message.id,
+            reply_parameters=ReplyParameters(message_id=message.id),
         )
     else:
         await message.reply("Failed to take screenshot.")

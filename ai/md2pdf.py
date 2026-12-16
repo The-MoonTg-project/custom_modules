@@ -2,6 +2,7 @@ import os
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import import_library
 
 from utils import modules_help, prefix
@@ -43,7 +44,7 @@ async def md2pdf_cmd(client: Client, message: Message):
             message.chat.id,
             document=pdf_name,
             file_name=pdf_name,
-            reply_to_message_id=message.reply_to_message.id,
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
         )
         await message.delete()
         os.remove(pdf_name)

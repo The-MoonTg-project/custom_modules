@@ -10,6 +10,7 @@ from click import edit
 from PIL import Image, ImageDraw, ImageFont
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import ReplyCheck, edit_or_reply
 
 from utils import modules_help, prefix
@@ -112,7 +113,7 @@ async def amongus_cmd(client: Client, message: Message):
     await client.send_sticker(
         message.chat.id,
         imposter_file,
-        reply_to_message_id=ReplyCheck(message),
+        reply_parameters=ReplyParameters(message_id=ReplyCheck(message)),
     )
 
 
@@ -137,7 +138,7 @@ async def imposter_cmd(client: Client, message: Message):
     await client.send_photo(
         message.chat.id,
         imposter_file,
-        reply_to_message_id=ReplyCheck(message),
+        reply_parameters=ReplyParameters(message_id=ReplyCheck(message)),
     )
 
 

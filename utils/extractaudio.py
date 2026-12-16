@@ -2,6 +2,7 @@ import os
 import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils import modules_help, prefix
 
 @Client.on_message(filters.command(["ext", "extract"], prefix) & filters.me)
@@ -48,7 +49,7 @@ async def extract_audio(client: Client, message: Message):
             message.chat.id, 
             audio_path, 
             caption="**Audio Extracted**\nPowered By @moonuserbot",
-            reply_to_message_id=message.reply_to_message.id
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
         )
         await op.delete()
         os.remove(file_path)

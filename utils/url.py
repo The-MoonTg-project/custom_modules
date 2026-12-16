@@ -28,6 +28,7 @@ import urllib3
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
 from pyrogram.types import LinkPreviewOptions
+from pyrogram.types import ReplyParameters
 from utils.config import apiflash_key
 from utils.scripts import (
     format_exc,
@@ -181,7 +182,7 @@ async def urldl(client: Client, message: Message):
             progress=progress,
             progress_args=(ms_, c_time, "`Uploading...`"),
             caption=f"<b>File Name:</b> <code>{unquote(link.split('/')[-1])}</code>\n",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
         await message.delete()
         os.remove(file_name)

@@ -8,6 +8,7 @@ import aiohttp
 from modules.squotes import render_message
 from pyrogram import Client, enums, filters, types
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import format_exc, import_library, resize_image
 
 # noinspection PyUnresolvedReferences
@@ -146,7 +147,7 @@ async def spin_handler(client: Client, message: Message):
         return await client.send_animation(
             chat_id=message.chat.id,
             animation="downloads/video.gif",
-            reply_to_message_id=message.reply_to_message.id,
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
         )
     except Exception as e:
         await message.reply(format_exc(e), parse_mode=enums.ParseMode.HTML)

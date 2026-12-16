@@ -6,6 +6,7 @@ from pygments.lexers import Python3Lexer
 from pyrogram import Client, filters
 from pyrogram.errors import MessageNotModified
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 
 from utils import modules_help, prefix
 
@@ -34,7 +35,7 @@ async def coder_print(client, message: Message):
                     chat_id=message.chat.id,
                     document="result.png",
                     caption="Code highlighted by Pygments",
-                    reply_to_message_id=message.id,
+                    reply_parameters=ReplyParameters(message_id=message.id),
                 )
             except MessageNotModified:
                 pass

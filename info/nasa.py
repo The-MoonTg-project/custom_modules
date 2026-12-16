@@ -6,6 +6,7 @@ import aiohttp
 from pyrogram import Client, filters
 from pyrogram.errors import MediaEmpty, MessageTooLong
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.db import db
 from utils.scripts import format_exc
 
@@ -42,7 +43,7 @@ async def nasa_apod(client: Client, message: Message):
         if response["media_type"] == "video"
         else response["url"],
         caption=caption,
-        reply_to_message_id=message.reply_to_message_id,
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message_id),
     )
 
 
@@ -123,7 +124,7 @@ async def nasa_earthi(client: Client, message: Message):
                     await client.send_photo(
                         message.chat.id,
                         photo=image_data,
-                        reply_to_message_id=message.reply_to_message_id,
+                        reply_parameters=ReplyParameters(message_id=message.reply_to_message_id),
                     )
     except MediaEmpty:
         await message.edit_text("No imagery for specified date!")
@@ -183,7 +184,7 @@ async def nasa_earthpic(client: Client, message: Message):
             message.chat.id,
             photo=image_data,
             caption=caption,
-            reply_to_message_id=message.reply_to_message_id,
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message_id),
         )
     except MediaEmpty:
         await message.edit_text("No imagery for specified date!")

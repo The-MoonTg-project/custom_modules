@@ -23,6 +23,7 @@ from pyrogram import Client, enums, filters
 from pyrogram.errors import MediaCaptionTooLong, MessageTooLong
 from pyrogram.types import InputMediaPhoto, Message
 from pyrogram.types import LinkPreviewOptions
+from pyrogram.types import ReplyParameters
 from utils.scripts import format_exc
 
 from utils import modules_help, prefix
@@ -435,7 +436,7 @@ async def carbon(client: Client, message: Message):
             chat_id=message.chat.id,
             photo=image_file,
             caption=f"<b>Text:</b> <code>{text}</code>",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
     except MediaCaptionTooLong:
         cap = text[:850]
@@ -443,7 +444,7 @@ async def carbon(client: Client, message: Message):
             chat_id=message.chat.id,
             photo=image_file,
             caption=f"<b>Text:</b> <code>{cap}</code>",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
     except Exception as e:
         await message.edit_text(format_exc(e))
@@ -529,7 +530,7 @@ async def rayso(client: Client, message: Message):
             chat_id=message.chat.id,
             photo=image_file,
             caption=f"<b>Text:</b> <code>{text}</code>",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
         await message.delete()
     except MediaCaptionTooLong:
@@ -538,7 +539,7 @@ async def rayso(client: Client, message: Message):
             chat_id=message.chat.id,
             photo=image_file,
             caption=f"<b>Text:</b> <code>{cap}</code>",
-            reply_to_message_id=message_id,
+            reply_parameters=ReplyParameters(message_id=message_id),
         )
         await message.delete()
     except Exception as e:

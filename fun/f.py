@@ -4,6 +4,7 @@ from random import randint
 import aiohttp
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 
 from utils import modules_help, prefix
 
@@ -48,7 +49,7 @@ async def random_stiker(client: Client, message: Message):
         await client.send_document(
             message.chat.id,
             "f.webp",
-            reply_to_message_id=message.reply_to_message.id
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id)
             if message.reply_to_message
             else None,
         )

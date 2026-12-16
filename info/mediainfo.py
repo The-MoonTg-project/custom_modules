@@ -10,6 +10,7 @@ import time
 import aiohttp
 from pyrogram import Client, enums, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import edit_or_reply, format_exc, progress
 
 from utils import modules_help, prefix
@@ -69,7 +70,7 @@ async def mediainfo(client: Client, message: Message):
             await client.send_document(
                 chat_id=message.chat.id,
                 document="mdf.txt",
-                reply_to_message_id=message.reply_to_message.id,
+                reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
                 caption=f"**File Name:** `{file_name[0]}`\n**Size:** `{file_size} bytes`\n**Last Modified:** `{last_modified}`",
                 parse_mode=enums.ParseMode.MARKDOWN,
             )

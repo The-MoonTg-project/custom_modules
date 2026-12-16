@@ -17,7 +17,7 @@
 import os
 
 from pyrogram import Client, filters
-from pyrogram.types import Message
+from pyrogram.types import Message, ReplyParameters
 from utils.scripts import import_library, prefix, with_reply
 
 from utils import modules_help
@@ -40,7 +40,9 @@ async def markitdown(client: Client, message: Message):
             f.write(result.text_content)
         await message.edit("Uploading...")
         await client.send_document(
-            message.chat.id, file_name, reply_to_message_id=message.reply_to_message.id
+            message.chat.id,
+            file_name,
+            reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
         )
         os.remove(file)
         os.remove(file_name)

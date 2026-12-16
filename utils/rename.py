@@ -19,6 +19,7 @@ import time
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.scripts import format_exc, progress
 
 from utils import modules_help, prefix
@@ -45,7 +46,7 @@ async def example_edit(client: Client, message: Message):
             await client.send_document(
                 message.chat.id,
                 r_fname,
-                reply_to_message_id=message.id,
+                reply_parameters=ReplyParameters(message_id=message.id),
                 thumb=thumb,
                 caption=r_fname,
                 progress=progress,

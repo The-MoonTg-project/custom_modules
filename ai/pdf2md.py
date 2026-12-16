@@ -2,6 +2,7 @@ import os
 
 from pyrogram import Client, filters
 from pyrogram.types import Message
+from pyrogram.types import ReplyParameters
 from utils.config import gemini_key
 from utils.scripts import import_library
 
@@ -78,7 +79,7 @@ async def pdf2md(client: Client, message: Message):
         message.chat.id,
         document=md,
         file_name=f"{message.reply_to_message.document.file_name.split('.')[0]}.md",
-        reply_to_message_id=message.reply_to_message.id,
+        reply_parameters=ReplyParameters(message_id=message.reply_to_message.id),
     )
     await message.delete()
     os.remove(pdf)
